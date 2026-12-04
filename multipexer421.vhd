@@ -9,25 +9,24 @@ Port (v_vec: in unsigned(3 downto 0);
 end mplx421;
 
 
---architecture combinational of mplx421 is
---signal w_sig0, w_sig1: STD_LOGIC;
+architecture combinational of mplx421 is
+signal w_sig0, w_sig1: STD_LOGIC;
+begin
+
+M0: entity work.mplx221 port map (v0 => v_vec(0), v1 => v_vec(1), s => s_vec(0), w => w_sig0);
+M1: entity work.mplx221 port map (v0 => v_vec(2), v1 => v_vec(3), s => s_vec(0), w => w_sig1);
+M2: entity work.mplx221 port map (v0 => w_sig0,   v1 => w_sig1,   s => s_vec(1), w => w     );
+end combinational;
+
+--architecture sequential of mplx421 is
 --begin
 
---M0: entity work.mplx221 port map (v0 => v_vec(0), v1 => v_vec(1), s => s_vec(0), w => w_sig0);
---M1: entity work.mplx221 port map (v0 => v_vec(2), v1 => v_vec(3), s => s_vec(0), w => w_sig1);
---M2: entity work.mplx221 port map (v0 => w_sig0,   v1 => w_sig1,   s => s_vec(1), w => w     );
+--process
+--begin
 
---end combinational;
+--w <= v_vec(to_integer(s_vec));
 
-architecture sequential of mplx421 is
-begin
+--wait for 100 ps;
+--end process;
 
-process
-begin
-
-w <= v_vec(to_integer(s_vec));
-
-wait for 100ps;
-end process;
-
-end sequential;
+--end sequential;
